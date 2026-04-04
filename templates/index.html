@@ -2,8 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="{{url_for('static', path='images/applogo.svg')}}"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FileShare</title>
+
+    <title>SecretShare</title>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <style>
       body {
@@ -63,7 +69,13 @@
   </head>
   <body>
     <div class="card">
-      <h2>FileShare</h2>
+      <img
+        src="{{url_for('static', path='images/applogo.svg')}}"
+        alt="Locked File"
+        width="84px"
+        height="84px"
+      />
+      <h2>SecretShare</h2>
       <form
         enctype="multipart/form-data"
         hx-post="/generate"
@@ -71,7 +83,21 @@
         hx-swap="innerHTML"
         hx-indicator="#loading"
       >
-        <input type="file" name="file" id="fileInput" /><br />
+        <div style="display: flex; flex-direction: row">
+          <input type="file" name="file" id="fileInput" />
+          <span
+            style="
+              margin: 4px;
+              color: red;
+              font-size: x-large;
+              font-weight: bold;
+              cursor: pointer;
+              display: none;
+            "
+            id="clearFile"
+            >&times;</span
+          >
+        </div>
         <textarea
           name="text"
           id="textInput"
@@ -95,10 +121,16 @@
 
       fileInput.addEventListener("change", () => {
         if (fileInput.files.length > 0) {
+          document.getElementById("clearFile").style.display = "inline";
           textInput.disabled = true;
         } else {
           textInput.disabled = false;
         }
+      });
+      document.getElementById("clearFile").addEventListener("click", () => {
+        fileInput.value = null;
+        textInput.disabled = false;
+        document.getElementById("clearFile").style.display = "none";
       });
     </script>
   </body>
