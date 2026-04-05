@@ -60,10 +60,12 @@
       }
       .htmx-indicator {
         display: none;
+        margin: 6px;
+        color: tomato;
       }
 
       .htmx-request .htmx-indicator {
-        display: block;
+        display: inline-block;
       }
     </style>
   </head>
@@ -81,7 +83,6 @@
         hx-post="/generate"
         hx-target="#link"
         hx-swap="innerHTML"
-        hx-indicator="#loading"
       >
         <div style="display: flex; flex-direction: row">
           <input type="file" name="file" id="fileInput" />
@@ -111,7 +112,8 @@
           <option value="60">5 minutes</option>
           <option value="300">10 minutes</option></select
         ><br />
-        <button type="submit">Generate Link</button><br />
+        <button type="submit" hx-indicator="#loading">Generate Link</button
+        ><br />
         <span id="loading" class="htmx-indicator">Generating…</span>
       </form>
       <div id="link"></div>
